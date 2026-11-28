@@ -6,7 +6,7 @@ public class Cone : MonoBehaviour
     protected MeshFilter MeshFilter;
     protected Mesh Mesh;
 
-    private float height = 8.0f;
+    private float height = 10.0f;
     private float heightMax = 10.0f;
     private float radiusMax = 2.0f;
     private int nbMerid = 10;
@@ -39,8 +39,8 @@ public class Cone : MonoBehaviour
 
         Vector3[] vertices = new Vector3[this.nbMerid * (this.isTruncated ? 2 : 1) + 2];
 
-        Vector3 centerBottom = new Vector3(0, -(this.height / 2), 0);
-        Vector3 centerTop = new Vector3(0, this.height / 2, 0) + Vector3.down * (this.heightMax - this.height);
+        Vector3 centerBottom = new Vector3(0, -(this.heightMax / 2), 0);
+        Vector3 centerTop = new Vector3(0, this.heightMax / 2, 0) + Vector3.down * (this.heightMax - this.height);
 
         for (int i = 0; i < this.nbMerid; i++)
         {
@@ -70,45 +70,69 @@ public class Cone : MonoBehaviour
 
         int[] tris = new int[this.nbMerid * (this.isTruncated ? 12 : 6)];
 
-        for (int i = 0; i < this.nbMerid - 1; i++)
-        {
-
-            tris[i * 6] = i;
-            tris[i * 6 + 1] = i + this.nbMerid;
-            tris[i * 6 + 2] = i + 1;
-            tris[i * 6 + 3] = tris[i * 6 + 2];
-            tris[i * 6 + 4] = tris[i * 6 + 1];
-            tris[i * 6 + 5] = tris[i * 6 + 1] + 1;
-
-        }
-
-        tris[(this.nbMerid - 1) * 6] = this.nbMerid - 1;
-        tris[(this.nbMerid - 1) * 6 + 1] = this.nbMerid * 2 - 1;
-        tris[(this.nbMerid - 1) * 6 + 2] = 0;
-        tris[(this.nbMerid - 1) * 6 + 3] = tris[(this.nbMerid - 1) * 6 + 2];
-        tris[(this.nbMerid - 1) * 6 + 4] = tris[(this.nbMerid - 1) * 6 + 1];
-        tris[(this.nbMerid - 1) * 6 + 5] = this.nbMerid;
+        int trisForFace = this.isTruncated ? 6 : 3;
 
         for (int i = 0; i < this.nbMerid - 1; i++)
         {
 
-            tris[this.nbMerid * 6 + (i * 3)] = i;
-            tris[this.nbMerid * 6 + (i * 3) + 1] = i + 1;
-            tris[this.nbMerid * 6 + (i * 3) + 2] = this.nbMerid * 2 + 1;
+            tris[i * trisForFace] = i + (this.isTruncated ? 0 : 1);
+            tris[i * trisForFace + 1] = (this.isTruncated ? i : 0) + this.nbMerid + (this.isTruncated ? 0 : 1);
+            tris[i * trisForFace + 2] = i + (this.isTruncated ? 1 : 0);
 
-            tris[this.nbMerid * 6 + (i * 3) + (this.nbMerid * 3)] = i + this.nbMerid;
-            tris[this.nbMerid * 6 + (i * 3) + (this.nbMerid * 3) + 1] = this.nbMerid * 2;
-            tris[this.nbMerid * 6 + (i * 3) + (this.nbMerid * 3) + 2] = i + this.nbMerid + 1;
+            if (this.isTruncated)
+            {
+
+                tris[i * trisForFace + 3] = tris[i * trisForFace + 2];
+                tris[i * trisForFace + 4] = tris[i * trisForFace + 1];
+                tris[i * trisForFace + 5] = tris[i * trisForFace + 1] + 1;
+
+            }
 
         }
 
-        tris[this.nbMerid * 6 + ((this.nbMerid - 1) * 3)] = this.nbMerid - 1;
-        tris[this.nbMerid * 6 + ((this.nbMerid - 1) * 3) + 1] = 0;
-        tris[this.nbMerid * 6 + ((this.nbMerid - 1) * 3) + 2] = this.nbMerid * 2 + 1;
+        tris[(this.nbMerid - 1) * trisForFace] = this.isTruncated ? this.nbMerid - 1 : 0;
+        tris[(this.nbMerid - 1) * trisForFace + 1] = this.nbMerid * (this.isTruncated ? 2 : 1) + (this.isTruncated ? -1 : 1);
+        tris[(this.nbMerid - 1) * trisForFace + 2] = this.isTruncated ? 0 : this.nbMerid - 1;
 
-        tris[this.nbMerid * 6 + ((this.nbMerid - 1) * 3) + (this.nbMerid * 3)] = (this.nbMerid - 1) + this.nbMerid;
-        tris[this.nbMerid * 6 + ((this.nbMerid - 1) * 3) + (this.nbMerid * 3) + 1] = this.nbMerid * 2;
-        tris[this.nbMerid * 6 + ((this.nbMerid - 1) * 3) + (this.nbMerid * 3) + 2] = this.nbMerid;
+        if (this.isTruncated)
+        {
+
+            tris[(this.nbMerid - 1) * trisForFace + 3] = tris[(this.nbMerid - 1) * trisForFace + 2];
+            tris[(this.nbMerid - 1) * trisForFace + 4] = tris[(this.nbMerid - 1) * trisForFace + 1];
+            tris[(this.nbMerid - 1) * trisForFace + 5] = this.nbMerid;
+
+        }
+
+        for (int i = 0; i < this.nbMerid - 1; i++)
+        {
+
+            if (this.isTruncated)
+            {
+
+                tris[this.nbMerid * trisForFace + (i * 3)] = i;
+                tris[this.nbMerid * trisForFace + (i * 3) + 1] = i + 1;
+                tris[this.nbMerid * trisForFace + (i * 3) + 2] = this.nbMerid * 2 + 1;
+
+            }
+
+            tris[this.nbMerid * trisForFace + (i * 3) + (this.isTruncated ? (this.nbMerid * 3) : 0)] = i + (this.isTruncated ? this.nbMerid : 0);
+            tris[this.nbMerid * trisForFace + (i * 3) + (this.isTruncated ? (this.nbMerid * 3) : 0) + 1] = this.nbMerid * (this.isTruncated ? 2 : 1);
+            tris[this.nbMerid * trisForFace + (i * 3) + (this.isTruncated ? (this.nbMerid * 3) : 0) + 2] = i + (this.isTruncated ? this.nbMerid : 0) + 1;
+
+        }
+
+        if (this.isTruncated)
+        {
+
+            tris[this.nbMerid * trisForFace + ((this.nbMerid - 1) * 3)] = this.nbMerid - 1;
+            tris[this.nbMerid * trisForFace + ((this.nbMerid - 1) * 3) + 1] = 0;
+            tris[this.nbMerid * trisForFace + ((this.nbMerid - 1) * 3) + 2] = this.nbMerid * 2 + 1;
+
+        }
+
+        tris[this.nbMerid * trisForFace + ((this.nbMerid - 1) * 3) + (this.isTruncated ? (this.nbMerid * 3) : 0)] = (this.nbMerid - 1) + (this.isTruncated ? this.nbMerid : 0);
+        tris[this.nbMerid * trisForFace + ((this.nbMerid - 1) * 3) + (this.isTruncated ? (this.nbMerid * 3) : 0) + 1] = this.nbMerid * (this.isTruncated ? 2 : 1);
+        tris[this.nbMerid * trisForFace + ((this.nbMerid - 1) * 3) + (this.isTruncated ? (this.nbMerid * 3) : 0) + 2] = this.isTruncated ? this.nbMerid : 0;
 
         return tris;
 
@@ -120,8 +144,6 @@ public class Cone : MonoBehaviour
 
         this.Mesh = new Mesh();
         this.Mesh.name = "CylinderMesh";
-
-        Debug.Log(this.radius);
 
         this.Mesh.vertices = this.GenerateVerts();
         this.Mesh.triangles = this.GenerateTris();
