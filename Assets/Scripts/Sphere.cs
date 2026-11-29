@@ -49,19 +49,38 @@ public class Sphere : MonoBehaviour
     private int[] GenerateTris()
     {
 
-        return new int[]
+        int[] tris = new int[6 * this.nbMerid * (this.nbParal - 1)];
+
+        for (int j = 0; j < this.nbParal - 1; j++)
         {
 
-            //0, 3, 1,
-            //0, 2, 3,
+            for (int i = 0; i < this.nbMerid - 1; i++)
+            {
 
-            //2, 5, 3,
-            //2, 4, 5,
+                tris[i * 6 + j * this.nbMerid * 6 + 0] = i + (j * this.nbMerid);
+                tris[i * 6 + j * this.nbMerid * 6 + 1] = i + (j * this.nbMerid) + 1 + this.nbMerid;
+                tris[i * 6 + j * this.nbMerid * 6 + 2] = i + (j * this.nbMerid) + 1;
+                tris[i * 6 + j * this.nbMerid * 6 + 3] = i + (j * this.nbMerid);
+                tris[i * 6 + j * this.nbMerid * 6 + 4] = i + (j * this.nbMerid) + this.nbMerid;
+                tris[i * 6 + j * this.nbMerid * 6 + 5] = i + (j * this.nbMerid) + 1 + this.nbMerid;
 
-            //4, 1, 5,
-            //4, 0, 1
+            }
 
-        };
+        }
+
+        for (int j = 0; j < this.nbParal - 1; j++)
+        {
+
+            tris[(this.nbMerid - 1) * 6 + (j * this.nbMerid * 6) + 0] = this.nbMerid * (this.nbParal - 1) + j;
+            tris[(this.nbMerid - 1) * 6 + (j * this.nbMerid * 6) + 1] = j;
+            tris[(this.nbMerid - 1) * 6 + (j * this.nbMerid * 6) + 2] = j + 1;
+            tris[(this.nbMerid - 1) * 6 + (j * this.nbMerid * 6) + 3] = this.nbMerid * (this.nbParal - 1) + j;
+            tris[(this.nbMerid - 1) * 6 + (j * this.nbMerid * 6) + 4] = j + 1;
+            tris[(this.nbMerid - 1) * 6 + (j * this.nbMerid * 6) + 5] = this.nbMerid * (this.nbParal - 1) + j + 1;
+
+        }
+
+        return tris;
 
     }
 
