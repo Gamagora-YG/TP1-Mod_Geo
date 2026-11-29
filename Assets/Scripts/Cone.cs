@@ -143,7 +143,7 @@ public class Cone : MonoBehaviour
     {
 
         this.Mesh = new Mesh();
-        this.Mesh.name = "CylinderMesh";
+        this.Mesh.name = "ConeMesh";
 
         this.Mesh.vertices = this.GenerateVerts();
         this.Mesh.triangles = this.GenerateTris();
