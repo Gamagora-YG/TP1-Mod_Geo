@@ -744,7 +744,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3432864968487514c871727ffa499442, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  point: {fileID: 4311445265066601924, guid: 7ec79400918295b419c0616b3cd0fd4a, type: 3}
+  nbMerid: 3
+  nbParal: 2
 --- !u!23 &1982001782
 MeshRenderer:
   m_ObjectHideFlags: 0
