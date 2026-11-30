@@ -46,7 +46,7 @@ public class Cylinder : MonoBehaviour
     private int[] GenerateTris()
     {
 
-        int[] tris = new int[this.nbMerid * 12];
+        int[] tris = new int[this.nbMerid * 12]; // 6 Positions per face * nb. of Meridian + 3 for Top Hat * nb. of Meridian * 3 for Top Hat * nb. of Meridian = 12 * nb. of Meridian.
 
         // Faces between each meridian minus last section. (Cycle back to the first vertices)
         for (int i = 0; i < this.nbMerid - 1; i++)
