@@ -8,14 +8,16 @@ public class Plan : MonoBehaviour
     protected MeshFilter MeshFilter;
     protected Mesh Mesh;
 
-    private int nbLines = 100;
-    private int nbCols = 100;
+    [Range(1, 100)]
+    public int nbLines = 10;
+    [Range(1, 100)]
+    public int nbCols = 10;
 
 
     private Vector3[] GenerateVerts()
     {
 
-        Vector3[] vertices = new Vector3[(this.nbLines + 1) * (this.nbCols + 1)];
+        Vector3[] vertices = new Vector3[(this.nbLines + 1) * (this.nbCols + 1)]; // +1 So we have the closing vertices on each sides.
 
         for (int i = 0; i < this.nbLines + 1; i++)
         {
@@ -35,8 +37,10 @@ public class Plan : MonoBehaviour
     private int[] GenerateTris()
     {
 
-        int[] tris = new int[(this.nbLines *  this.nbCols) * 2 * 3];
+        int[] tris = new int[(this.nbLines *  this.nbCols) * 6]; // 6 Positions for a face, 1 Face per line per collumn.
 
+
+        // Plan.
         for (int i = 0; i < this.nbLines; i++)
         {
 
@@ -63,15 +67,18 @@ public class Plan : MonoBehaviour
     private void Start()
     {
 
+        // Creation of the Mesh Object.
         this.Mesh = new Mesh();
         this.Mesh.name = "PlanMesh";
 
-        this.Mesh.vertices = this.GenerateVerts();
-        this.Mesh.triangles = this.GenerateTris();
+        // Generation of the Mesh.
+        this.Mesh.vertices = this.GenerateVerts(); // Generate Vertices.
+        this.Mesh.triangles = this.GenerateTris(); // Array of vertices positions, organized in a way every 3 int, is a triangle from those 3 positions in the vertices array.
 
         this.Mesh.RecalculateNormals();
         this.Mesh.RecalculateBounds();
-        
+
+        // Adding Mesh.
         this.MeshFilter = this.gameObject.AddComponent<MeshFilter>();
         this.MeshFilter.mesh = this.Mesh;
 

@@ -238,11 +238,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 90694325}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e178e1263d7b58c4489d7bd13adb8c83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  nbLines: 100
+  nbCols: 100
 --- !u!4 &90694327
 Transform:
   m_ObjectHideFlags: 0
@@ -637,7 +639,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!23 &1494054446
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -699,6 +701,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db10998a93898b34db953349397be294, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  height: 10
+  radius: 2
+  nbMerid: 100
 --- !u!4 &1494054448
 Transform:
   m_ObjectHideFlags: 0
@@ -731,7 +736,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1982001781
 MonoBehaviour:
   m_ObjectHideFlags: 0
