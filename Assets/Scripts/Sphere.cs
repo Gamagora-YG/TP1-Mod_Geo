@@ -7,7 +7,8 @@ public class Sphere : MonoBehaviour
     protected MeshFilter MeshFilter;
     protected Mesh Mesh;
 
-    private int radius = 2;
+    [Min(1)]
+    public int radius = 2;
 
     [Range(3, 100)]
     public int nbMerid = 3;
@@ -18,11 +19,11 @@ public class Sphere : MonoBehaviour
     private Vector3[] GenerateVerts()
     {
 
-        Vector3[] vertices = new Vector3[this.nbMerid * this.nbParal + 2];
+        Vector3[] vertices = new Vector3[this.nbMerid * this.nbParal + 2]; // Every cross-section of each Meridian with each parallel + both Poles.
 
-        Vector3 center = Vector3.zero;
-        Vector3 northPole = center + Vector3.up * this.radius;
-        Vector3 southPole = center + Vector3.down * this.radius;
+        Vector3 center = Vector3.zero; // Center of our Sphere.
+        Vector3 northPole = center + Vector3.up * this.radius; // North Pole.
+        Vector3 southPole = center + Vector3.down * this.radius; // South Pole.
 
         for (int i = 0; i < this.nbMerid; i++)
         {
@@ -30,11 +31,14 @@ public class Sphere : MonoBehaviour
             for (int j = 1; j <= this.nbParal; j++)
             {
 
+                // For every meridian, we start from the South Pole, and go up to the North Pole, adding a vertice at each parallel position. (180° of a Meridian divided nbParal + 1 section) Each Meridian is at an equal angle from each other on Axis Y.
                 vertices[i * this.nbParal + j - 1] = center + (Quaternion.Euler(0, (float)360 * ((float)i / (float)this.nbMerid), (float)180 * ((float)j / (float)(this.nbParal + 1))) * Vector3.down * this.radius);
+            
             }
 
         }
 
+        // Adding South and North Pole at the end of our array. So we always know how to access them easely.
         vertices[this.nbMerid * this.nbParal] = southPole;
         vertices[this.nbMerid * this.nbParal + 1] = northPole;
 
@@ -45,8 +49,9 @@ public class Sphere : MonoBehaviour
     private int[] GenerateTris()
     {
 
-        int[] tris = new int[6 * this.nbMerid * this.nbParal];
+        int[] tris = new int[6 * this.nbMerid * this.nbParal]; // 6 positions for a face, a face for every Meridian * the number of Parralels - 1. Then 3 Positions * the number of Meridians to close off the top. Same thing for the bottom. 
 
+        // Faces all around minus last section. (Cycle back to the first vertices)
         for (int j = 0; j < this.nbParal - 1; j++)
         {
 
@@ -64,6 +69,7 @@ public class Sphere : MonoBehaviour
 
         }
 
+        // Last Section of Faces.
         for (int j = 0; j < this.nbParal - 1; j++)
         {
 
@@ -76,6 +82,7 @@ public class Sphere : MonoBehaviour
 
         }
 
+        // Bottom Hat minus last triangle. (Cycle back to the first vertices)
         for (int i = 0; i < this.nbMerid - 1; i++)
         {
 
@@ -85,10 +92,12 @@ public class Sphere : MonoBehaviour
 
         }
 
+        // Last Triangle of Bottom Hat.
         tris[this.nbMerid * 6 * (this.nbParal - 1) + (this.nbMerid - 1) * 3 + 0] = (this.nbMerid - 1) * this.nbParal;
         tris[this.nbMerid * 6 * (this.nbParal - 1) + (this.nbMerid - 1) * 3 + 1] = this.nbMerid * this.nbParal;
         tris[this.nbMerid * 6 * (this.nbParal - 1) + (this.nbMerid - 1) * 3 + 2] = 0;
 
+        // Top Hat minus last triangle. (Cycle back to the first vertices)
         for (int i = 0; i < this.nbMerid - 1; i++)
         {
 
@@ -99,6 +108,7 @@ public class Sphere : MonoBehaviour
 
         }
 
+        // Last Triangle of Top Hat.
         tris[this.nbMerid * 6 * (this.nbParal - 1) + this.nbMerid * 3 + (this.nbMerid - 1) * 3 + 0] = (this.nbMerid - 1) * this.nbParal + this.nbParal - 1;
         tris[this.nbMerid * 6 * (this.nbParal - 1) + this.nbMerid * 3 + (this.nbMerid - 1) * 3 + 1] = this.nbParal -1;
         tris[this.nbMerid * 6 * (this.nbParal - 1) + this.nbMerid * 3 + (this.nbMerid - 1) * 3 + 2] = this.nbMerid * this.nbParal + 1;
@@ -111,15 +121,18 @@ public class Sphere : MonoBehaviour
     private void Start()
     {
 
+        // Creation of the Mesh Object.
         this.Mesh = new Mesh();
         this.Mesh.name = "SphereMesh";
 
-        this.Mesh.vertices = this.GenerateVerts();
-        this.Mesh.triangles = this.GenerateTris();
+        // Generation of the Mesh.
+        this.Mesh.vertices = this.GenerateVerts(); // Generate Vertices.
+        this.Mesh.triangles = this.GenerateTris(); // Array of vertices positions, organized in a way every 3 int, is a triangle from those 3 positions in the vertices array.
 
         this.Mesh.RecalculateNormals();
         this.Mesh.RecalculateBounds();
 
+        // Adding Mesh.
         this.MeshFilter = this.gameObject.AddComponent<MeshFilter>();
         this.MeshFilter.mesh = this.Mesh;
 

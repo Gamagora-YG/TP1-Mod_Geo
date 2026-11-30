@@ -744,6 +744,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3432864968487514c871727ffa499442, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  radius: 2
   nbMerid: 3
   nbParal: 2
 --- !u!23 &1982001782
